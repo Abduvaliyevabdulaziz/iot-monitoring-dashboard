@@ -21,15 +21,17 @@ pipeline {
         stage('Syntax') {
             steps {
                 sh '''
-                    python3 -m py_compile app.py agent.py test_app.py
+                    python3 -m py_compile app.py agent.py test_app.py test_agent.py
                 '''
             }
         }
         stage('Test') {
             steps {
                 sh '''
-                    python3 -m pip install --user -r requirements.txt pytest &&
-                    python3 -m pytest -v
+                    docker run --rm \
+                      -v "$WORKSPACE:/source:ro" \
+                      python:3.12-slim \
+                      sh -c 'mkdir -p /tmp/project && cp -a /source/. /tmp/project/ && cd /tmp/project && python -m pip install --no-cache-dir -r requirements.txt pytest && python -m pytest -v'
                 '''
             }
         }

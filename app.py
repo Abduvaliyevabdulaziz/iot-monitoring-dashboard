@@ -184,9 +184,10 @@ DASHBOARD_HTML = r"""
         status.textContent = data.status;
         status.className = data.status;
         document.getElementById("detail").textContent = data.detail;
-        document.getElementById("cards").innerHTML = topics.map(([topic, title]) => {
+        const cards = document.getElementById("cards");
+        cards.innerHTML = topics.map(([topic, title]) => {
           const value = data.sensors[topic];
-          let body = value ? Object.entries(value).map(([k,v]) => `${k}: ${v}`).join("<br>") : "Waiting for data";
+          let body = value ? Object.entries(value).map(([k,v]) => `<span class="key">${k}: </span><span class="value">${v}</span>`).join("<br>") : "Waiting for data";
           return `<article class="card"><h2>${title}</h2><div class="value">${body}</div></article>`;
         }).join("");
       } catch (error) {
