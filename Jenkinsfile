@@ -11,6 +11,7 @@ pipeline {
         IMAGE_NAME = 'iot-monitoring-dashboard'
         CONTAINER_NAME = 'iot-dashboard'
         MQTT_BROKER = '192.168.232.253'
+        HOST_PORT = '5001'
     }
     stages {
         stage('Checkout') {
@@ -46,7 +47,7 @@ pipeline {
                     docker rm -f ${CONTAINER_NAME} || true
                     docker run -d --name ${CONTAINER_NAME} \
                       -e MQTT_BROKER=${MQTT_BROKER} \
-                      -p 127.0.0.1:5000:5000 \
+                      -p 127.0.0.1:${HOST_PORT}:5000 \
                       ${IMAGE_NAME}:${BUILD_NUMBER}
                 '''
             }
@@ -56,7 +57,7 @@ pipeline {
                 sh '''
                     sleep 3
                     curl --fail --retry 10 --retry-delay 2 --retry-all-errors \
-                      http://127.0.0.1:5000/health
+                      http://127.0.0.1:${HOST_PORT}/health
                 '''
             }
         }
