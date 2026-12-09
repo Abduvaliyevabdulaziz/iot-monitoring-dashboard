@@ -1,0 +1,3 @@
+Flask is a lightweight Python web framework. Use create_app to construct application
+instances, jsonify for JSON API responses, test_client for local route tests, and
+render_template or template strings for HTML. Bind the server to 0.0.0.0 in containers.

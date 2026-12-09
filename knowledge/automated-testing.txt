@@ -1,0 +1,3 @@
+Use pytest and Flask test_client to test payload parsing, sensor storage, invalid data,
+unsupported topics, routes, and JSON schemas. Unit tests must use local doubles and must
+not require the physical Arduino or a live MQTT broker.

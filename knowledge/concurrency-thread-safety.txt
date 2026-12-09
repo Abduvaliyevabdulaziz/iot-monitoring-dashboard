@@ -1,0 +1,3 @@
+An MQTT callback and a Flask request handler can execute concurrently. Protect shared
+sensor state with threading.RLock or Lock. Keep critical sections small and return a copy
+of sensor state to avoid mutating shared data while a request reads it.

@@ -1,0 +1,4 @@
+Use paho-mqtt in Python for MQTT communication. Configure a broker host and TCP port,
+set callbacks for connect, disconnect, and message events, subscribe to required topics,
+and handle reconnects through loop_start or loop_forever. MQTT payloads should be decoded
+as UTF-8 and validated before use. Topic-specific payloads may be JSON objects or scalar values.

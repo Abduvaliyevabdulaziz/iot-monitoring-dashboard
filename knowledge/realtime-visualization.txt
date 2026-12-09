@@ -1,0 +1,3 @@
+Use short-period browser polling or server-sent events for real-time dashboard updates.
+Polling the JSON API with fetch and setInterval does not require a page reload. Include
+an MQTT connection indicator and preserve the latest valid measurements when data is absent.

@@ -1,0 +1,3 @@
+Use Python json.loads and json.dumps for MQTT JSON processing. Handle JSONDecodeError,
+empty payloads, missing keys, unexpected types, and invalid UTF-8. Scalar MQTT payloads
+can also be converted to numbers, but they must be validated before display or storage.
